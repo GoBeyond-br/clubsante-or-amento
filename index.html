@@ -34,8 +34,10 @@
 
   *{ box-sizing:border-box; }
 
+  html{ overflow-x:hidden; }
   body{
     margin:0;
+    overflow-x:hidden;
     background:
       radial-gradient(ellipse 800px 400px at 50% 0%, rgba(53,212,83,0.07), transparent 65%),
       var(--bg);
@@ -44,7 +46,7 @@
     padding:56px 20px 70px;
   }
 
-  .page{ max-width:740px; margin:0 auto; }
+  .page{ max-width:740px; margin:0 auto; width:100%; }
 
   /* ---------- HEADER ---------- */
   .hero{
@@ -538,6 +540,7 @@
 
   @media (max-width:480px){
     body{ padding:36px 14px 50px; }
+    .hero{ margin:-36px -14px 0; }
     .total-box{ flex-direction:column; align-items:flex-start; }
     .fase summary{ padding:16px 16px; }
     .fase-body{ padding:0 16px 20px; }
