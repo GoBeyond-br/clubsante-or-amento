@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orcamento-sante-v1';
+const CACHE_NAME = 'orcamento-sante-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -25,18 +25,36 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first para o HTML: sempre tenta buscar a versão mais recente.
+// Só usa o cache se o dispositivo estiver offline.
 self.addEventListener('fetch', (event) => {
+  const isHTML = event.request.mode === 'navigate' ||
+    event.request.destination === 'document' ||
+    event.request.url.endsWith('/index.html');
+
+  if (isHTML) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache-first para os arquivos estáticos (ícones, manifest) - raramente mudam.
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return (
         cached ||
-        fetch(event.request)
-          .then((response) => {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-            return response;
-          })
-          .catch(() => cached)
+        fetch(event.request).then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
+        })
       );
     })
   );
