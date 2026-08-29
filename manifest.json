@@ -1,7 +1,7 @@
 {
-  "name": "Santé Club - Orçamento Letreiro",
-  "short_name": "Orçamento Santé",
-  "description": "Orçamento de manutenção do letreiro luminoso - Santé Club",
+  "name": "Santé Club - Manutenção Elétrica",
+  "short_name": "Manutenção Santé",
+  "description": "Acompanhamento dos serviços de iluminação, letreiros e fachada - Santé Club",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

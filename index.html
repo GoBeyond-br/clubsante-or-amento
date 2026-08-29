@@ -365,29 +365,47 @@
     color:var(--green-soft);
   }
 
-  .fase-subtotal{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+  .invest-box{
     margin-top:18px;
-    padding:14px 18px;
+    padding:18px 20px;
     background:var(--green-dim);
     border:1px solid rgba(53,212,83,0.3);
     border-radius:10px;
   }
-  .fase-subtotal .lbl{
+  .invest-title{
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-weight:500;
-    font-size:12.5px;
-    letter-spacing:0.5px;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:1px;
     text-transform:uppercase;
     color:var(--green-soft);
+    margin-bottom:12px;
   }
-  .fase-subtotal .val{
+  .invest-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--dim);
+    padding:5px 0;
+  }
+  .invest-total{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+    padding-top:12px;
+    border-top:1px solid rgba(53,212,83,0.25);
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-weight:700;
-    font-size:20px;
+    font-size:18px;
     color:var(--green-soft);
+    letter-spacing:0.3px;
+  }
+  .invest-total span:first-child{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.8px;
+    text-transform:uppercase;
   }
 
   /* ---------- PLACEHOLDER / SIMPLE CONTENT ---------- */
@@ -439,39 +457,7 @@
     padding:6px 14px;
   }
 
-  /* ---------- TOTAL ---------- */
-  .total-box{
-    margin:34px 0;
-    padding:24px 28px;
-    border-radius:12px;
-    background:linear-gradient(160deg, rgba(53,212,83,0.14), rgba(53,212,83,0.03));
-    border:1px solid rgba(53,212,83,0.35);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:14px;
-  }
-  .total-box .totlabel{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-weight:500;
-    font-size:13px;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    color:var(--green-soft);
-  }
-  .total-box .subtot{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size:11px;
-    color:var(--dim);
-    margin-top:4px;
-  }
-  .total-box .totval{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-weight:700;
-    font-size:32px;
-    color:var(--green-soft);
-  }
+
 
   /* ---------- PAYMENT ---------- */
   .pay-box{
@@ -500,6 +486,75 @@
   }
   .pay-row span:first-child{ color:var(--dimmer); }
 
+  /* ---------- SUMMARY TABLE ---------- */
+  .summary{ margin:36px 0 6px; }
+  .summary-title{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--white);
+    margin-bottom:14px;
+  }
+  .summary-table{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .summary-head{
+    display:grid;
+    grid-template-columns:44px 1fr 130px 84px;
+    gap:8px;
+    padding:10px 16px;
+    background:var(--panel-2);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size:10px;
+    letter-spacing:0.8px;
+    text-transform:uppercase;
+    color:var(--dimmer);
+  }
+  .summary-row{
+    display:grid;
+    grid-template-columns:44px 1fr 130px 84px;
+    gap:8px;
+    align-items:center;
+    padding:13px 16px;
+    border-top:1px solid var(--border-soft);
+    font-size:13px;
+  }
+  .s-num{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight:700;
+    color:var(--dimmer);
+  }
+  .s-service{ color:var(--white); }
+  .s-status{
+    font-size:11.5px;
+    white-space:nowrap;
+  }
+  .s-status.done{ color:var(--green-soft); }
+  .s-status.prep{ color:var(--amber); }
+  .s-status.plan{ color:var(--dim); }
+  .s-value{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight:600;
+    color:var(--dim);
+    text-align:right;
+  }
+  .s-value.done{ color:var(--green-soft); }
+
+  @media (max-width:560px){
+    .summary-head{ display:none; }
+    .summary-row{
+      grid-template-columns:1fr;
+      gap:4px;
+      padding:14px 16px;
+    }
+    .s-num{ display:none; }
+    .s-service{ font-weight:600; }
+    .s-value{ text-align:left; }
+  }
+
   /* ---------- NOTE ---------- */
   .note{
     margin-top:28px;
@@ -522,12 +577,6 @@
     color:var(--dim);
     margin:0 0 8px;
   }
-  .note .estimate{
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size:12.5px;
-    color:var(--green-soft);
-  }
-
   footer{
     text-align:center;
     margin-top:46px;
@@ -541,7 +590,6 @@
   @media (max-width:480px){
     body{ padding:36px 14px 50px; }
     .hero{ margin:-36px -14px 0; }
-    .total-box{ flex-direction:column; align-items:flex-start; }
     .fase summary{ padding:16px 16px; }
     .fase-body{ padding:0 16px 20px; }
     .step-label{ font-size:8.5px; }
@@ -561,8 +609,8 @@
     <div class="tagline">Manutenção elétrica de letreiros e fitas de LED</div>
   </div>
 
-  <div class="doc-title">Orçamento de Manutenção</div>
-  <div class="doc-subtitle">Serviços referentes ao letreiro luminoso</div>
+  <div class="doc-title">Manutenção Elétrica — Santé Club</div>
+  <div class="doc-subtitle">Acompanhamento dos serviços de iluminação, letreiros e fachada</div>
 
   <div class="meta-row">
     <div class="meta-cell">
@@ -634,7 +682,7 @@
             <li>Retirada dos drivers para substituição e testes</li>
           </ul>
           <div class="stage-value">
-            <span class="lbl">Valor etapa</span>
+            <span class="lbl">Valor do serviço</span>
             <span class="val">R$ 1.050,00</span>
           </div>
         </div>
@@ -651,14 +699,16 @@
             <li>Diagnóstico definitivo para identificar falha na fonte, fita de LED ou ambos</li>
           </ul>
           <div class="stage-value">
-            <span class="lbl">Valor etapa</span>
+            <span class="lbl">Valor do serviço</span>
             <span class="val">R$ 750,00</span>
           </div>
         </div>
 
-        <div class="fase-subtotal">
-          <span class="lbl">Total Fase 1</span>
-          <span class="val">R$ 1.800,00</span>
+        <div class="invest-box">
+          <div class="invest-title">Investimento — Fase 1</div>
+          <div class="invest-row"><span>1ª intervenção</span><span>R$ 1.050,00</span></div>
+          <div class="invest-row"><span>Retorno e testes</span><span>R$ 750,00</span></div>
+          <div class="invest-total"><span>Total executado</span><span>R$ 1.800,00</span></div>
         </div>
 
       </div>
@@ -671,11 +721,11 @@
       <div class="fase-head-left">
         <span class="fase-num">02</span>
         <div class="fase-title">
-          Trocar a fita de LED do letreiro principal
+          Substituição da fita de LED do letreiro principal
         </div>
       </div>
       <div class="fase-head-right">
-        <span class="status-badge organizando">Em organização</span>
+        <span class="status-badge organizando">🟡 Orçamento em preparação</span>
         <span class="arrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
@@ -684,7 +734,7 @@
     <div class="fase-body">
       <div class="fase-body-inner">
         <div class="placeholder">
-          Etapas e valores desta fase ainda estão em organização e serão detalhados em breve.
+          Após os testes realizados na Fase 1, será elaborado o orçamento para substituição da fita de LED do letreiro principal, incluindo equipamento de acesso em altura, mão de obra, ajudante e materiais necessários.
         </div>
       </div>
     </div>
@@ -696,11 +746,12 @@
       <div class="fase-head-left">
         <span class="fase-num">03</span>
         <div class="fase-title">
-          Trocar as fitas de LED verde da frente da academia
+          Iluminação arquitetural da fachada
+          <small>Substituição das fitas de LED verdes — 4 pavimentos</small>
         </div>
       </div>
       <div class="fase-head-right">
-        <span class="status-badge planejamento">Planejamento</span>
+        <span class="status-badge planejamento">⚪ Planejamento</span>
         <span class="arrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
@@ -708,9 +759,8 @@
     </summary>
     <div class="fase-body">
       <div class="fase-body-inner">
-        <div class="simple-item">
-          <span class="item-name">Etapa 1 — 04 pavimentos no total</span>
-          <span class="item-tag">A definir</span>
+        <div class="placeholder">
+          Levantamento técnico, materiais, acesso em altura e custos de execução a definir.
         </div>
       </div>
     </div>
@@ -722,11 +772,12 @@
       <div class="fase-head-left">
         <span class="fase-num">04</span>
         <div class="fase-title">
-          Trocar a fita de LED do letreiro de trás da academia
+          Letreiro traseiro
+          <small>Substituição da fita de LED do letreiro traseiro</small>
         </div>
       </div>
       <div class="fase-head-right">
-        <span class="status-badge planejamento">Planejamento</span>
+        <span class="status-badge planejamento">⚪ Planejamento</span>
         <span class="arrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
@@ -735,45 +786,70 @@
     <div class="fase-body">
       <div class="fase-body-inner">
         <div class="placeholder">
-          Etapas e valores desta fase ainda serão definidos.
+          Serviço sujeito a levantamento técnico e elaboração de orçamento específico.
         </div>
       </div>
     </div>
   </details>
 
-  <div class="incluso">
-    <div class="incluso-title">O que está incluso (Fase 1)</div>
-    <div class="badge-row">
-      <span class="badge">Visita técnica</span>
-      <span class="badge">Mão de obra</span>
-      <span class="badge">Ajudante</span>
-      <span class="badge">Combustível e deslocamento</span>
-      <span class="badge">Ferramentas de diagnóstico e execução</span>
+  <div class="summary">
+    <div class="summary-title">Resumo do Projeto</div>
+    <div class="summary-table">
+      <div class="summary-head">
+        <span>Fase</span><span>Serviço</span><span>Status</span><span>Valor</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">01</span>
+        <span class="s-service">Letreiro principal — diagnóstico</span>
+        <span class="s-status done">✅ Concluída</span>
+        <span class="s-value done">R$ 1.800</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">02</span>
+        <span class="s-service">Fita LED — letreiro principal</span>
+        <span class="s-status prep">🟡 Orçamento</span>
+        <span class="s-value">A definir</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">03</span>
+        <span class="s-service">LEDs verdes — fachada</span>
+        <span class="s-status plan">⚪ Planejamento</span>
+        <span class="s-value">A definir</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">04</span>
+        <span class="s-service">Letreiro traseiro</span>
+        <span class="s-status plan">⚪ Planejamento</span>
+        <span class="s-value">A definir</span>
+      </div>
     </div>
   </div>
 
-  <div class="total-box">
-    <div>
-      <div class="totlabel">Total já executado</div>
-      <div class="subtot">Fase 1 — 1ª etapa R$ 1.050,00 &nbsp;+&nbsp; 2ª etapa R$ 750,00</div>
+  <div class="incluso">
+    <div class="incluso-title">Incluso na Fase 1</div>
+    <div class="badge-row">
+      <span class="badge">✓ Visitas técnicas</span>
+      <span class="badge">✓ Mão de obra técnica</span>
+      <span class="badge">✓ Ajudante</span>
+      <span class="badge">✓ Combustível e deslocamento</span>
+      <span class="badge">✓ Ferramentas para diagnóstico e execução</span>
     </div>
-    <div class="totval">R$ 1.800,00</div>
   </div>
 
   <div class="pay-box">
-    <div class="pay-title">Forma de pagamento (Fase 1)</div>
-    <div class="pay-row"><span>Método</span><span>PIX — Nubank</span></div>
+    <div class="pay-title">Pagamento — Fase 1 concluída</div>
+    <div class="pay-row"><span>Valor</span><span>R$ 1.800,00</span></div>
+    <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
     <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
     <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
   </div>
 
   <div class="note">
-    <div class="note-title">Observação — Intervenção em Altura</div>
-    <p>Caso seja necessária intervenção direta no letreiro, será realizado novo orçamento, incluindo serviço em altura, locação do equipamento de elevação e materiais.</p>
-    <div class="estimate">Estimativa para eventual intervenção em altura: R$ 3.500,00 a R$ 4.500,00 + materiais</div>
+    <div class="note-title">Serviços em Altura</div>
+    <p>Serviços que necessitem de equipamento de elevação serão previamente avaliados e orçados de acordo com a necessidade de cada fase, considerando equipamento, mão de obra, equipe auxiliar e materiais.</p>
   </div>
 
-  <footer>Orçamento válido conforme condições descritas acima</footer>
+  <footer>Documento de acompanhamento — atualizado conforme andamento das fases</footer>
 
 </div>
 <script>
