@@ -702,6 +702,20 @@
     text-transform:uppercase;
   }
 
+  @media (max-width:600px){
+    .fase summary{
+      flex-wrap:wrap;
+      align-items:flex-start;
+      row-gap:12px;
+    }
+    .fase-head-left{ flex:1 1 100%; align-items:flex-start; }
+    .fase-head-right{
+      width:100%;
+      justify-content:space-between;
+      padding-left:26px;
+    }
+  }
+
   @media (max-width:480px){
     body{ padding:36px 14px 50px; }
     .hero{ margin:-36px -14px 0; }
