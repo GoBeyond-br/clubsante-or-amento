@@ -1,10 +1,12 @@
-const CACHE_NAME = 'orcamento-sante-v2';
+const CACHE_NAME = 'orcamento-sante-v3';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './icon-512-maskable.png'
+  './icon-512-maskable.png',
+  './hero-video.mp4',
+  './hero-poster.jpg'
 ];
 
 self.addEventListener('install', (event) => {
