@@ -181,9 +181,10 @@
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
   .step.done .dot{
+    width:30px; height:30px;
     background:var(--green);
     color:#0e0f0e;
-    box-shadow:0 0 12px rgba(53,212,83,0.5);
+    box-shadow:0 0 16px rgba(53,212,83,0.65), 0 0 0 4px rgba(53,212,83,0.15);
   }
   .step.pending .dot{
     background:var(--panel-2);
@@ -219,7 +220,11 @@
     margin-bottom:16px;
     overflow:hidden;
   }
-  .fase.done{ border-color:rgba(53,212,83,0.4); }
+  .fase.done{
+    border:1.5px solid rgba(53,212,83,0.55);
+    background:linear-gradient(160deg, rgba(53,212,83,0.07), var(--panel) 40%);
+    box-shadow:0 0 0 1px rgba(53,212,83,0.12), 0 8px 24px rgba(53,212,83,0.10);
+  }
 
   .fase summary{
     list-style:none;
@@ -277,9 +282,10 @@
     white-space:nowrap;
   }
   .status-badge.concluida{
-    background:var(--green-dim);
-    border:1px solid rgba(53,212,83,0.4);
+    background:rgba(53,212,83,0.18);
+    border:1px solid rgba(53,212,83,0.6);
     color:var(--green-soft);
+    font-weight:700;
   }
   .status-badge.organizando{
     background:var(--amber-dim);
@@ -767,11 +773,6 @@
     </div>
     <div class="step pending">
       <div class="line"></div>
-      <div class="dot">2</div>
-      <div class="step-label">Fase 2<br>Em organização</div>
-    </div>
-    <div class="step pending">
-      <div class="line"></div>
       <div class="dot">3</div>
       <div class="step-label">Fase 3<br>Proposta</div>
     </div>
@@ -779,6 +780,11 @@
       <div class="line"></div>
       <div class="dot">4</div>
       <div class="step-label">Fase 4<br>Proposta</div>
+    </div>
+    <div class="step pending">
+      <div class="line"></div>
+      <div class="dot">2</div>
+      <div class="step-label">Fase 2<br>Em organização</div>
     </div>
   </div>
 
@@ -846,31 +852,25 @@
           <div class="invest-total"><span>Total executado</span><span>R$ 1.800,00</span></div>
         </div>
 
-      </div>
-    </div>
-  </details>
+        <div class="incluso">
+          <div class="incluso-title">Incluso na Fase 1</div>
+          <div class="badge-row">
+            <span class="badge">✓ Visitas técnicas</span>
+            <span class="badge">✓ Mão de obra técnica</span>
+            <span class="badge">✓ Ajudante</span>
+            <span class="badge">✓ Combustível e deslocamento</span>
+            <span class="badge">✓ Ferramentas para diagnóstico e execução</span>
+          </div>
+        </div>
 
-  <!-- FASE 2 -->
-  <details class="fase">
-    <summary>
-      <div class="fase-head-left">
-        <span class="fase-num">02</span>
-        <div class="fase-title">
-          Substituição da fita de LED do letreiro principal
+        <div class="pay-box">
+          <div class="pay-title">Pagamento — Fase 1 concluída</div>
+          <div class="pay-row"><span>Valor</span><span>R$ 1.800,00</span></div>
+          <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
+          <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
+          <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
         </div>
-      </div>
-      <div class="fase-head-right">
-        <span class="status-badge organizando">🟡 Orçamento em preparação</span>
-        <span class="arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </span>
-      </div>
-    </summary>
-    <div class="fase-body">
-      <div class="fase-body-inner">
-        <div class="placeholder">
-          Após os testes realizados na Fase 1, será elaborado o orçamento para substituição da fita de LED do letreiro principal, incluindo equipamento de acesso em altura, mão de obra, ajudante e materiais necessários.
-        </div>
+
       </div>
     </div>
   </details>
@@ -957,6 +957,16 @@
           <div class="invest-total"><span>Valor total — 05 pavimentos</span><span>R$ 2.650,00</span></div>
         </div>
 
+        <div class="pay-box">
+          <div class="pay-title">Pagamento — Fase 3</div>
+          <div class="pay-row"><span>Condição</span><span>50% entrada + 50% conclusão</span></div>
+          <div class="pay-row"><span>Entrada</span><span>R$ 1.325,00</span></div>
+          <div class="pay-row"><span>Na conclusão e testes</span><span>R$ 1.325,00</span></div>
+          <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
+          <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
+          <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
+        </div>
+
       </div>
     </div>
   </details>
@@ -1037,6 +1047,40 @@
           <div class="invest-total"><span>Valor total do serviço</span><span>R$ 450,00</span></div>
         </div>
 
+        <div class="pay-box">
+          <div class="pay-title">Pagamento — Fase 4</div>
+          <div class="pay-row"><span>Condição</span><span>Integral na entrega e testes finais</span></div>
+          <div class="pay-row"><span>Valor</span><span>R$ 450,00</span></div>
+          <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
+          <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
+          <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+  <!-- FASE 2 -->
+  <details class="fase">
+    <summary>
+      <div class="fase-head-left">
+        <span class="fase-num">02</span>
+        <div class="fase-title">
+          Substituição da fita de LED do letreiro principal
+        </div>
+      </div>
+      <div class="fase-head-right">
+        <span class="status-badge organizando">🟡 Orçamento em preparação</span>
+        <span class="arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </div>
+    </summary>
+    <div class="fase-body">
+      <div class="fase-body-inner">
+        <div class="placeholder">
+          Após os testes realizados na Fase 1, será elaborado o orçamento para substituição da fita de LED do letreiro principal, incluindo equipamento de acesso em altura, mão de obra, ajudante e materiais necessários.
+        </div>
       </div>
     </div>
   </details>
@@ -1054,12 +1098,6 @@
         <span class="s-value done">R$ 1.800</span>
       </div>
       <div class="summary-row">
-        <span class="s-num">02</span>
-        <span class="s-service">Fita LED — letreiro principal</span>
-        <span class="s-status prep">🟡 Orçamento</span>
-        <span class="s-value">A definir</span>
-      </div>
-      <div class="summary-row">
         <span class="s-num">03</span>
         <span class="s-service">Iluminação de fachada — 5 pavimentos</span>
         <span class="s-status proposal">🔵 Proposta enviada</span>
@@ -1071,31 +1109,18 @@
         <span class="s-status proposal">🔵 Proposta enviada</span>
         <span class="s-value done">R$ 450</span>
       </div>
+      <div class="summary-row">
+        <span class="s-num">02</span>
+        <span class="s-service">Fita LED — letreiro principal</span>
+        <span class="s-status prep">🟡 Orçamento</span>
+        <span class="s-value">A definir</span>
+      </div>
     </div>
-  </div>
-
-  <div class="incluso">
-    <div class="incluso-title">Incluso na Fase 1</div>
-    <div class="badge-row">
-      <span class="badge">✓ Visitas técnicas</span>
-      <span class="badge">✓ Mão de obra técnica</span>
-      <span class="badge">✓ Ajudante</span>
-      <span class="badge">✓ Combustível e deslocamento</span>
-      <span class="badge">✓ Ferramentas para diagnóstico e execução</span>
-    </div>
-  </div>
-
-  <div class="pay-box">
-    <div class="pay-title">Pagamento — Fase 1 concluída</div>
-    <div class="pay-row"><span>Valor</span><span>R$ 1.800,00</span></div>
-    <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
-    <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
-    <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
   </div>
 
   <div class="note">
-    <div class="note-title">Serviços em Altura</div>
-    <p>Serviços que necessitem de equipamento de elevação serão previamente avaliados e orçados de acordo com a necessidade de cada fase, considerando equipamento, mão de obra, equipe auxiliar e materiais.</p>
+    <div class="note-title">Operação em Altura (Inclusa)</div>
+    <p>O acesso em altura de cada fase — equipamento, mão de obra e uso de EPIs conforme NR-35 — já está contemplado no valor descrito em seu respectivo card. Necessidades adicionais de acesso, fora do escopo já detalhado, serão avaliadas e orçadas separadamente.</p>
   </div>
 
   <footer>Documento de acompanhamento — atualizado conforme andamento das fases</footer>
