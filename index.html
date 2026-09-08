@@ -32,6 +32,8 @@
     --amber-dim: rgba(224,169,76,0.12);
     --blue: #5b9fe0;
     --blue-dim: rgba(91,159,224,0.12);
+    --violet: #b586e0;
+    --violet-dim: rgba(181,134,224,0.12);
   }
 
   *{ box-sizing:border-box; }
@@ -296,6 +298,11 @@
     background:var(--blue-dim);
     border:1px solid rgba(91,159,224,0.35);
     color:var(--blue);
+  }
+  .status-badge.andamento{
+    background:var(--violet-dim);
+    border:1px solid rgba(181,134,224,0.4);
+    color:var(--violet);
   }
   .status-badge.planejamento{
     background:var(--panel-2);
@@ -655,6 +662,7 @@
   .s-status.done{ color:var(--green-soft); }
   .s-status.prep{ color:var(--amber); }
   .s-status.proposal{ color:var(--blue); }
+  .s-status.andamento{ color:var(--violet); }
   .s-status.plan{ color:var(--dim); }
   .s-value{
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -774,12 +782,12 @@
     <div class="step pending">
       <div class="line"></div>
       <div class="dot">3</div>
-      <div class="step-label">Fase 3<br>Proposta</div>
+      <div class="step-label">Fase 3<br>Em andamento</div>
     </div>
-    <div class="step pending">
+    <div class="step done">
       <div class="line"></div>
-      <div class="dot">4</div>
-      <div class="step-label">Fase 4<br>Proposta</div>
+      <div class="dot">✓</div>
+      <div class="step-label">Fase 4<br>Concluída</div>
     </div>
     <div class="step pending">
       <div class="line"></div>
@@ -886,7 +894,7 @@
         </div>
       </div>
       <div class="fase-head-right">
-        <span class="status-badge proposta">🔵 Proposta enviada</span>
+        <span class="status-badge andamento">🟣 Em andamento (60%)</span>
         <span class="arrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
@@ -896,44 +904,30 @@
       <div class="fase-body-inner">
 
         <div class="scope-box">
-          <div class="scope-row"><span class="scope-label">Escopo</span><span>05 pavimentos (R$ 450,00/pavimento) + 01 novo circuito elétrico</span></div>
-          <div class="scope-row"><span class="scope-label">Acesso / Altura</span><span>Escada com ancoragem de segurança (NR-35) — taxa de risco inclusa</span></div>
+          <div class="scope-row"><span class="scope-label">Escopo</span><span>05 pavimentos (R$ 450,00/pavimento) + 02 novos circuitos elétricos dedicados</span></div>
+          <div class="scope-row"><span class="scope-label">Acesso / Altura</span><span>Escada extensiva, linha de ancoragem e EPIs (NR-35) — taxa operacional inclusa</span></div>
+          <div class="scope-row"><span class="scope-label">Aditivo elétrico</span><span>Inclusão de 1 novo circuito adicional por necessidade técnica (1 já previsto + 1 adicionado)</span></div>
         </div>
 
         <div class="stage">
           <div class="stage-head">
-            <div class="stage-label">Etapa 1 — Preparação, Infraestrutura Elétrica e Desinstalação</div>
+            <div class="stage-label">Serviços executados</div>
           </div>
           <ul>
-            <li>Inspeção técnica e isolamento do perímetro no solo para segurança operacional</li>
-            <li>Montagem e posicionamento da escada com ancoragem e uso obrigatório de EPIs para trabalho em altura com risco de queda</li>
-            <li>Desconexão e remoção cuidadosa de toda a fita de LED antiga ao longo dos 05 pavimentos</li>
-            <li>Limpeza profunda e desengorduramento das superfícies/perfis para garantir a fixação da nova fita</li>
-            <li>Lançamento e passagem de 01 novo circuito elétrico dedicado para alimentação do pavimento desprovido de rede</li>
-            <li>Instalação e fixação de infraestrutura de proteção e canaletas/conduítes para o novo cabeamento</li>
+            <li>Pavimentos 01, 02 e 03 totalmente finalizados</li>
+            <li>Remoção da fita antiga e limpeza dos perfis nos 3 pavimentos concluídos</li>
+            <li>Fixação da nova fita LED e testes elétricos nos pavimentos concluídos</li>
           </ul>
-          <div class="stage-value">
-            <span class="lbl">Valor do serviço</span>
-            <span class="val">R$ 1.150,00</span>
-          </div>
         </div>
 
         <div class="stage">
           <div class="stage-head">
-            <div class="stage-label">Etapa 2 — Instalação, Colagem das Fitas LED e Comissionamento</div>
+            <div class="stage-label">Pendente de execução</div>
           </div>
           <ul>
-            <li>Alinhamento, fixação e colagem técnica das novas fitas de LED ao longo dos 05 pavimentos da fachada</li>
-            <li>Acesso em altura com escada e equipamentos de proteção individual durante toda a extensão dos andares</li>
-            <li>Interligação elétrica e solda/conexão dos módulos às fontes de alimentação dedicadas</li>
-            <li>Conexão e energização do novo circuito elétrico junto ao quadro de distribuição com disjuntor adequado</li>
-            <li>Vedação e impermeabilização das emendas, terminações e conectores externos contra intempéries</li>
-            <li>Testes de acendimento contínuo, medição de queda de tensão e diagnóstico final de funcionamento da fachada</li>
+            <li>Pavimento Térreo</li>
+            <li>4º Andar</li>
           </ul>
-          <div class="stage-value">
-            <span class="lbl">Valor do serviço</span>
-            <span class="val">R$ 1.500,00</span>
-          </div>
         </div>
 
         <div class="detail-table">
@@ -941,27 +935,27 @@
           <div class="detail-head">
             <span>Item</span><span>Descrição</span><span>Subtotal</span>
           </div>
-          <div class="detail-row"><span data-label="Item">1º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED</span><span data-label="Subtotal">R$ 450,00</span></div>
-          <div class="detail-row"><span data-label="Item">2º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED</span><span data-label="Subtotal">R$ 450,00</span></div>
-          <div class="detail-row"><span data-label="Item">3º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED</span><span data-label="Subtotal">R$ 450,00</span></div>
-          <div class="detail-row"><span data-label="Item">4º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED</span><span data-label="Subtotal">R$ 450,00</span></div>
-          <div class="detail-row"><span data-label="Item">5º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED</span><span data-label="Subtotal">R$ 450,00</span></div>
-          <div class="detail-row"><span data-label="Item">Novo Circuito</span><span data-label="Descrição">Passagem de cabo, tubulação e disjuntor para pavimento sem rede</span><span data-label="Subtotal">R$ 400,00</span></div>
-          <div class="detail-row"><span data-label="Item">Operação de Altura</span><span data-label="Descrição">Escada, ancoragem e equipamentos NR-35 em todos os andares</span><span data-label="Subtotal">Incluso</span></div>
+          <div class="detail-row"><span data-label="Item">1º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED — concluído</span><span data-label="Subtotal">R$ 450,00</span></div>
+          <div class="detail-row"><span data-label="Item">2º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED — concluído</span><span data-label="Subtotal">R$ 450,00</span></div>
+          <div class="detail-row"><span data-label="Item">3º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED — concluído</span><span data-label="Subtotal">R$ 450,00</span></div>
+          <div class="detail-row"><span data-label="Item">Térreo</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED — pendente</span><span data-label="Subtotal">R$ 450,00</span></div>
+          <div class="detail-row"><span data-label="Item">4º Pavimento</span><span data-label="Descrição">Remoção de fita antiga, limpeza de perfil, colagem e ligação de LED — pendente</span><span data-label="Subtotal">R$ 450,00</span></div>
+          <div class="detail-row"><span data-label="Item">Circuitos novos (x2)</span><span data-label="Descrição">Passagem de cabo, tubulação e disjuntor para 2 circuitos dedicados</span><span data-label="Subtotal">R$ 800,00</span></div>
+          <div class="detail-row"><span data-label="Item">Operação de Altura</span><span data-label="Descrição">Escada, ancoragem e equipamentos NR-35 em todas as etapas</span><span data-label="Subtotal">Incluso</span></div>
         </div>
 
         <div class="invest-box">
           <div class="invest-title">Investimento — Fase 3</div>
-          <div class="invest-row"><span>Etapa 1 — Infraestrutura e desinstalação</span><span>R$ 1.150,00</span></div>
-          <div class="invest-row"><span>Etapa 2 — Instalação e comissionamento</span><span>R$ 1.500,00</span></div>
-          <div class="invest-total"><span>Valor total — 05 pavimentos</span><span>R$ 2.650,00</span></div>
+          <div class="invest-row"><span>5 pavimentos (R$ 450,00 cada)</span><span>R$ 2.250,00</span></div>
+          <div class="invest-row"><span>2 novos circuitos (R$ 400,00 cada)</span><span>R$ 800,00</span></div>
+          <div class="invest-total"><span>Subtotal atualizado — Fase 3</span><span>R$ 3.050,00</span></div>
         </div>
 
         <div class="pay-box">
           <div class="pay-title">Pagamento — Fase 3</div>
           <div class="pay-row"><span>Condição</span><span>50% entrada + 50% conclusão</span></div>
-          <div class="pay-row"><span>Entrada</span><span>R$ 1.325,00</span></div>
-          <div class="pay-row"><span>Na conclusão e testes</span><span>R$ 1.325,00</span></div>
+          <div class="pay-row"><span>Entrada</span><span>R$ 1.525,00</span></div>
+          <div class="pay-row"><span>Na conclusão e testes</span><span>R$ 1.525,00</span></div>
           <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
           <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
           <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
@@ -972,7 +966,7 @@
   </details>
 
   <!-- FASE 4 -->
-  <details class="fase">
+  <details class="fase done">
     <summary>
       <div class="fase-head-left">
         <span class="fase-num">04</span>
@@ -982,7 +976,7 @@
         </div>
       </div>
       <div class="fase-head-right">
-        <span class="status-badge proposta">🔵 Proposta enviada</span>
+        <span class="status-badge concluida">✓ Concluída</span>
         <span class="arrow">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </span>
@@ -993,42 +987,25 @@
 
         <div class="scope-box">
           <div class="scope-row"><span class="scope-label">Localização / Altura</span><span>Área dos fundos — altura aproximada de 2,30 m a 3,00 m</span></div>
-          <div class="scope-row"><span class="scope-label">Acesso / Segurança</span><span>Montagem e operação de andaime (se necessário) — taxa inclusa</span></div>
+          <div class="scope-row"><span class="scope-label">Acesso / Segurança</span><span>Estrutura de suporte para trabalho em altura — inclusa</span></div>
         </div>
 
         <div class="stage">
           <div class="stage-head">
-            <div class="stage-label">Etapa 1 — Preparação, Acesso em Altura e Desmontagem</div>
+            <div class="stage-label">Serviços executados</div>
           </div>
           <ul>
-            <li>Isolamento da área de trabalho e nivelamento do solo no perímetro dos fundos</li>
-            <li>Montagem e travamento de torre de andaime (se necessário) ou posicionamento de acesso com EPIs (NR-35)</li>
-            <li>Desenergização do circuito para trabalho seguro e desmontagem do acabamento/difusor do letreiro</li>
-            <li>Remoção completa da fita de LED antiga e raspagem de resíduos de cola ressecada</li>
-            <li>Limpeza técnica e desengorduramento interno da calha/perfil para fixação da nova fita</li>
+            <li>Acesso em altura com estrutura de suporte</li>
+            <li>Abertura cautelosa de difusores ressecados</li>
+            <li>Raspagem mecânica profunda de resíduos de cola antiga</li>
+            <li>Colagem precisa da nova fita LED</li>
+            <li>Solda / conexões e vedação externa</li>
+            <li>Fechamento final e testes de acendimento</li>
           </ul>
-          <div class="stage-value">
-            <span class="lbl">Valor do serviço</span>
-            <span class="val">R$ 200,00</span>
-          </div>
         </div>
 
-        <div class="stage">
-          <div class="stage-head">
-            <div class="stage-label">Etapa 2 — Instalação da Fita LED, Conexão e Fechamento</div>
-          </div>
-          <ul>
-            <li>Fixação e colagem precisa da nova fita de LED ao longo de todo o contorno do letreiro</li>
-            <li>Solda / conexão com conectores apropriados na linha de alimentação e fonte de 12V existente</li>
-            <li>Aplicação de proteção e isolamento contra vibrações mecânicas e umidade</li>
-            <li>Remontagem e travamento das tampas difusoras do letreiro na altura de ~3,00 m</li>
-            <li>Testes de acendimento contínuo, medição de carga e verificação de uniformidade luminosa</li>
-            <li>Desmontagem da estrutura de acesso e liberação limpa da área dos fundos</li>
-          </ul>
-          <div class="stage-value">
-            <span class="lbl">Valor do serviço</span>
-            <span class="val">R$ 250,00</span>
-          </div>
+        <div class="placeholder">
+          <strong>Revisão técnica de complexidade:</strong> o estado de degradação das peças internas e a dificuldade de fixação em altura exigiram tempo dobrado de mão de obra especializada em relação à estimativa inicial.
         </div>
 
         <div class="detail-table">
@@ -1037,20 +1014,20 @@
             <span>Item</span><span>Descrição</span><span>Valor</span>
           </div>
           <div class="detail-row"><span data-label="Item">Mão de obra do letreiro</span><span data-label="Descrição">Desmontagem de difusor, limpeza de calha, colagem de LED, solda e fechamento (~3,00 m)</span><span data-label="Valor">R$ 450,00</span></div>
-          <div class="detail-row"><span data-label="Item">Montagem e andaime</span><span data-label="Descrição">Montagem, nivelamento, operação em altura e desmontagem (se necessário)</span><span data-label="Valor">Incluso</span></div>
+          <div class="detail-row"><span data-label="Item">Complexidade técnica</span><span data-label="Descrição">Tempo dobrado de mão de obra especializada por degradação das peças internas</span><span data-label="Valor">R$ 450,00</span></div>
+          <div class="detail-row"><span data-label="Item">Montagem e andaime</span><span data-label="Descrição">Montagem, nivelamento, operação em altura e desmontagem</span><span data-label="Valor">Incluso</span></div>
         </div>
 
         <div class="invest-box">
           <div class="invest-title">Investimento — Fase 4</div>
-          <div class="invest-row"><span>Etapa 1 — Preparação e desmontagem</span><span>R$ 200,00</span></div>
-          <div class="invest-row"><span>Etapa 2 — Instalação e fechamento</span><span>R$ 250,00</span></div>
-          <div class="invest-total"><span>Valor total do serviço</span><span>R$ 450,00</span></div>
+          <div class="invest-row"><span>Valor inicial estimado</span><span>R$ 450,00</span></div>
+          <div class="invest-row"><span>Ajuste por complexidade técnica (tempo dobrado)</span><span>R$ 450,00</span></div>
+          <div class="invest-total"><span>Valor final — concluído</span><span>R$ 900,00</span></div>
         </div>
 
         <div class="pay-box">
-          <div class="pay-title">Pagamento — Fase 4</div>
-          <div class="pay-row"><span>Condição</span><span>Integral na entrega e testes finais</span></div>
-          <div class="pay-row"><span>Valor</span><span>R$ 450,00</span></div>
+          <div class="pay-title">Pagamento — Fase 4 concluída</div>
+          <div class="pay-row"><span>Valor</span><span>R$ 900,00</span></div>
           <div class="pay-row"><span>Forma</span><span>PIX — Nubank</span></div>
           <div class="pay-row"><span>Chave</span><span>04995095527</span></div>
           <div class="pay-row"><span>Favorecido</span><span>Ronald Rian Oliveira Cales</span></div>
@@ -1086,6 +1063,42 @@
   </details>
 
   <div class="summary">
+    <div class="summary-title">Demonstrativo Financeiro Consolidado da Obra</div>
+    <div class="summary-table">
+      <div class="summary-head">
+        <span>Item</span><span>Discriminação</span><span>Status</span><span>Valor</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">—</span>
+        <span class="s-service">Fachada (5 andares)</span>
+        <span class="s-status andamento">🟣 Parcial (3/5)</span>
+        <span class="s-value done">R$ 2.250,00</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">—</span>
+        <span class="s-service">Circuitos novos (x2)</span>
+        <span class="s-status prep">🟡 A executar</span>
+        <span class="s-value done">R$ 800,00</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">—</span>
+        <span class="s-service">Letreiro traseiro</span>
+        <span class="s-status done">✅ Concluído</span>
+        <span class="s-value done">R$ 900,00</span>
+      </div>
+      <div class="summary-row">
+        <span class="s-num">—</span>
+        <span class="s-service">Operação de altura (NR-35, escadas e andaimes)</span>
+        <span class="s-status done">Incluso</span>
+        <span class="s-value">—</span>
+      </div>
+    </div>
+    <div class="invest-box" style="margin-top:14px;">
+      <div class="invest-total"><span>Valor total consolidado</span><span>R$ 3.950,00</span></div>
+    </div>
+  </div>
+
+  <div class="summary">
     <div class="summary-title">Resumo do Projeto</div>
     <div class="summary-table">
       <div class="summary-head">
@@ -1100,14 +1113,14 @@
       <div class="summary-row">
         <span class="s-num">03</span>
         <span class="s-service">Iluminação de fachada — 5 pavimentos</span>
-        <span class="s-status proposal">🔵 Proposta enviada</span>
-        <span class="s-value done">R$ 2.650</span>
+        <span class="s-status andamento">🟣 Em andamento (60%)</span>
+        <span class="s-value done">R$ 3.050</span>
       </div>
       <div class="summary-row">
         <span class="s-num">04</span>
         <span class="s-service">Letreiro traseiro</span>
-        <span class="s-status proposal">🔵 Proposta enviada</span>
-        <span class="s-value done">R$ 450</span>
+        <span class="s-status done">✅ Concluída</span>
+        <span class="s-value done">R$ 900</span>
       </div>
       <div class="summary-row">
         <span class="s-num">02</span>
